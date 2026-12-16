@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#FAF5EB">
+  <title>AddaOS — Sharma Ji Ki Tapri &amp; Nukkad Adda ☕</title>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+  <style>
+    :root {
+      --cream: #FAF5EB;
+      --ink: #1C1917;
+      --clay: #C2410C;
+      --gold: #D97706;
+      --amber: #B45309;
+      --green: #15803D;
+      --red: #DC2626;
+      color-scheme: light;
+    }
+
+    html {
+      scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 72px);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+      background: var(--cream) radial-gradient(#e9dcc2 1px, transparent 1px) 0 0 / 14px 14px;
+      font: 500 15px/1.45 'Hind', system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0 0 auto;
+      height: env(safe-area-inset-top, 0px);
+      background: var(--ink);
+      z-index: 30;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Anton', Impact, 'Arial Narrow', sans-serif;
+      font-weight: 400;
+      letter-spacing: 0.03em;
+      margin: 0 0 8px;
+    }
+
+    h2 {
+      font-size: 21px;
+    }
+
+    h3 {
+      font-size: 17px;
+    }
+
+    .hd {
+      position: sticky;
+      top: env(safe-area-inset-top, 0px);
+      z-index: 20;
+      width: 100%;
+    }
+
+    .bar {
+      background: var(--ink);
+      display: flex;
+      gap: 6px;
+      padding: 8px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+
+    .bar button {
+      flex: 1 0 auto;
+      min-height: 40px;
+      white-space: nowrap;
+      background: #292524;
+      color: #f5efe0;
+      border: 1px solid #57534e;
+      border-radius: 20px;
+      padding: 8px 12px;
+      font: 700 13px 'Hind', sans-serif;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .bar button:hover {
+      background: #3f3a36;
+    }
+
+    .bar button.on {
+      background: var(--clay);
+      border-color: var(--gold);
+      color: #fff;
+    }
+
+    .pulse {
+      background: #292524;
+      color: #f5efe0;
+      padding: 8px 12px;
+      font-size: 13px;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .pulse .al {
+      background: linear-gradient(90deg, var(--amber), var(--gold));
+      color: #fff;
+      padding: 7px 10px;
+      border-radius: 6px;
+      margin-top: 6px;
+      font-weight: 700;
+      animation: glow 2s infinite;
+    }
+
+    @keyframes glow {
+      50% {
+        box-shadow: 0 0 14px var(--gold);
+      }
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px;
+    }
+
+    .sign {
+      background: var(--ink);
+      color: #f5efe0;
+      border: 6px solid #7c4a1e;
+      border-radius: 6px;
+      padding: 18px 14px;
+      text-align: center;
+      box-shadow: 0 6px 0 rgba(28, 25, 23, 0.15);
+    }
+
+    .sign h1 {
+      font-size: clamp(32px, 8.5vw, 60px);
+      color: var(--gold);
+      line-height: 1.04;
+    }
+
+    .sub {
+      font-family: 'Anton', Impact, sans-serif;
+      font-size: clamp(16px, 4vw, 20px);
+      letter-spacing: 0.05em;
+      margin: 6px 0;
+    }
+
+    .two {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      margin-top: 12px;
+    }
+
+    .board {
+      background: var(--ink);
+      color: #f5efe0;
+      border: 6px solid #7c4a1e;
+      border-radius: 6px;
+      padding: 14px;
+      margin: 12px 0;
+    }
+
+    .paper {
+      background: #fffdf7;
+      border: 2px dashed var(--amber);
+      border-radius: 10px 2px 10px 2px;
+      padding: 14px;
+      margin: 12px 0;
+      box-shadow: 0 2px 6px rgba(28, 25, 23, 0.06);
+    }
+
+    input, select {
+      width: 100%;
+      min-height: 42px;
+      padding: 9px 10px;
+      border: 2px solid var(--ink);
+      border-radius: 6px;
+      font: 500 15px 'Hind', sans-serif;
+      background: #fff;
+      color: var(--ink);
+      margin: 4px 0;
+    }
+
+    .b {
+      min-height: 40px;
+      background: var(--clay);
+      color: #fff;
+      border: 2px solid var(--ink);
+      border-radius: 6px;
+      padding: 8px 14px;
+      font: 700 14px 'Hind', sans-serif;
+      cursor: pointer;
+      margin: 4px 4px 4px 0;
+      transition: filter 0.15s ease, transform 0.1s ease;
+    }
+
+    .b:hover {
+      filter: brightness(1.06);
+    }
+
+    .b:active {
+      transform: scale(0.98);
+    }
+
+    .b.alt {
+      background: var(--gold);
+      color: #fff;
+    }
+
+    .b.g {
+      background: var(--green);
+      color: #fff;
+    }
+
+    .b.r {
+      background: var(--red);
+      color: #fff;
+    }
+
+    .b:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    .bar button:focus-visible,
+    .ch:focus-visible,
+    .tabs button:focus-visible,
+    .st button:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    .ch {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      background: #44403c;
+      color: #f5efe0;
+      border: 1px dashed #a8a29e;
+      border-radius: 18px;
+      padding: 5px 11px;
+      margin: 3px 4px 3px 0;
+      font: 600 13px 'Hind', sans-serif;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .ch.on {
+      background: var(--green);
+      border-style: solid;
+      border-color: #fff;
+      color: #fff;
+    }
+
+    .ch.rd.on {
+      background: var(--red);
+    }
+
+    .ch.pa {
+      background: #fffdf7;
+      color: var(--ink);
+      border-color: var(--amber);
+    }
+
+    .ch.pa:hover {
+      background: #fef3c7;
+    }
+
+    .kpi {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .kpi > div {
+      background: #fffdf7;
+      border: 2px solid var(--ink);
+      border-radius: 6px;
+      padding: 8px 10px;
+    }
+
+    .kpi b {
+      display: block;
+      font: 400 26px 'Anton', sans-serif;
+      margin-top: 2px;
+    }
+
+    .khata {
+      background: #7f1d1d;
+      border-radius: 4px 16px 16px 4px;
+      padding: 12px 12px 12px 18px;
+      border-left: 14px solid #450a0a;
+      margin: 12px 0;
+      color: #fff;
+    }
+
+    .pg {
+      background: repeating-linear-gradient(#fdf6e3 0 29px, #e9b0b0 29px 30px);
+      color: var(--ink);
+      padding: 8px 12px;
+      line-height: 30px;
+      border-radius: 6px;
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mic {
+      width: 100%;
+      font-size: 17px;
+      padding: 13px;
+      background: var(--gold);
+      color: #fff;
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.55);
+      }
+      100% {
+        box-shadow: 0 0 0 16px rgba(217, 119, 6, 0);
+      }
+    }
+
+    .tag {
+      font: 700 12px 'Hind', sans-serif;
+      padding: 3px 9px;
+      border-radius: 12px;
+      color: #fff;
+      background: var(--green);
+      display: inline-block;
+    }
+
+    .tag.r {
+      background: var(--red);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin: 12px 0;
+    }
+
+    .tabs button {
+      flex: 1;
+      min-height: 42px;
+      padding: 10px 6px;
+      border: 2px solid var(--ink);
+      background: #fffdf7;
+      color: var(--ink);
+      font: 700 14px 'Hind', sans-serif;
+      cursor: pointer;
+      border-radius: 6px;
+    }
+
+    .tabs .on {
+      background: var(--ink);
+      color: var(--gold);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .st {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: #fff;
+      border: 1px solid #d6c7a8;
+      border-radius: 6px;
+      padding: 4px 6px;
+      font-size: 12px;
+    }
+
+    .st small {
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+
+    .st button {
+      width: 28px;
+      height: 28px;
+      border: 1px solid var(--ink);
+      border-radius: 5px;
+      background: var(--cream);
+      color: var(--ink);
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    .card {
+      background: linear-gradient(135deg, var(--clay), var(--amber));
+      color: #fff;
+      border-radius: 14px;
+      padding: 16px;
+      border: 3px solid var(--gold);
+      box-shadow: 0 6px 16px rgba(180, 83, 9, 0.22);
+    }
+
+    .card big {
+      font: 400 40px 'Anton', sans-serif;
+      display: inline-block;
+      margin-top: 4px;
+    }
+
+    .punch {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin: 12px 0;
+    }
+
+    .punch span {
+      background: rgba(255, 255, 255, 0.2);
+      border: 2px dashed #fff;
+      border-radius: 50%;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+    }
+
+    .punch .f {
+      background: var(--cream);
+      border-style: solid;
+      color: var(--ink);
+    }
+
+    .ov {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.68);
+      z-index: 40;
+      display: grid;
+      place-items: center;
+      padding: 12px;
+      overflow: auto;
+    }
+
+    .md {
+      background: var(--cream);
+      color: var(--ink);
+      border: 4px solid var(--ink);
+      border-radius: 10px;
+      padding: 16px;
+      max-width: 440px;
+      width: 100%;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    pre {
+      white-space: pre-wrap;
+      word-break: break-word;
+      background: #dcf8c6;
+      color: #14532d;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #86efac;
+      font: 500 13px/1.45 'Hind', sans-serif;
+      margin: 8px 0;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 24px;
+      z-index: 50;
+      border: 2px solid var(--gold);
+      max-width: min(92vw, 520px);
+      text-align: center;
+      font-weight: 600;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+    }
+
+    .cf {
+      position: fixed;
+      top: -30px;
+      font-size: 26px;
+      z-index: 60;
+      pointer-events: none;
+      animation: fall 2.4s linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(540deg);
+      }
+    }
+
+    .poster {
+      background: var(--ink);
+      color: #f5efe0;
+      border: 8px double var(--gold);
+      border-radius: 8px;
+      text-align: center;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+
+    .poster svg {
+      background: #fff;
+      padding: 6px;
+      border-radius: 6px;
+      width: 180px;
+      height: 180px;
+      margin: 8px auto;
+      display: block;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+
+  <script>
+    // Storage key, DOM helpers, and safe HTML escaper
+    const K = 'addaos1';
+    const $ = (s) => document.querySelector(s);
+    const E = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;'
+    }[c]));
+
+    // Tapri menu items with categories, prices, emojis, and voice/text matching keywords
+    const M = [
+      ['ac', 'Adrak Cutting Chai', 15, '☕', 'adrak|cutting'],
+      ['ef', 'Elaichi Full Chai', 20, '☕', 'elaichi|full'],
+      ['tk', 'Special Tandoori Kulhad Chai', 25, '☕', 'tandoori|kulhad'],
+      ['li', 'Lemon Iced Tea', 30, '☕', 'lemon|iced'],
+      ['bm', 'Makhan Bun Maska', 30, '🧈', 'bun|maska|makhan'],
+      ['sa', 'Garma-Garam Samosa', 15, '🥟', 'samosa'],
+      ['mg', 'Pahadi Cheese Maggi', 50, '🥟', 'maggi'],
+      ['pg', 'Parle-G Pack', 10, '🥟', 'parle'],
+      ['cr', 'Classic Regular', 18, '🚬', 'classic|regular'],
+      ['ma', 'Marlboro Advance', 20, '🚬', 'advance|marlboro'],
+      ['gf', 'Gold Flake Kings', 18, '🚬', 'gold flake|goldflake|gold']
+    ].map(([id, n, p, c, k]) => ({
+      id,
+      n,
+      p,
+      c,
+      k,
+      s: n.replace('Special ', '').split(' ')[0]
+    }));
+
+    const mi = (id) => M.find((m) => m.id === id) || M[0];
+    const UPI = 'sharmajichai@okicici';
+    const td = () => new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short' });
+
+    // Initial seed state for Sharma Ji Ki Tapri
+    const seed = () => ({
+      shop: {
+        open: true,
+        crowd: 'Low',
+        wait: '2 mins',
+        alert: '🔥 Garma-Garam Samosa & Makhan-Maar Bun Maska Abhi Kadhai Se Nikla Hai!'
+      },
+      cust: [
+        {
+          n: 'Rahul Verma',
+          ph: '9876543210',
+          l: [
+            { d: '4 Adrak Cutting, 3 Advance, 1 Bun Maska', a: 150, t: '02 Dec' },
+            { d: 'Purana hisaab', a: 35, t: '28 Nov' }
+          ]
+        },
+        {
+          n: 'Amit Sharma',
+          ph: '9123456789',
+          l: [
+            { d: '6 Elaichi Chai', a: 120, t: '01 Dec' },
+            { d: 'Jama (cash)', a: -30, t: '03 Dec' }
+          ]
+        },
+        {
+          n: 'Sneha Kapoor',
+          ph: '9988776655',
+          l: [
+            { d: '1 Cheese Maggi, 1 Adrak Cutting', a: 65, t: '03 Dec' },
+            { d: 'Jama (UPI)', a: -20, t: '03 Dec' }
+          ]
+        }
+      ],
+      groups: {
+        'ADDA-402': {
+          name: 'Evening Break Gang',
+          m: {
+            Rohan: { ac: 2, bm: 1 },
+            Kabir: { ma: 1, tk: 1 },
+            Vikram: { sa: 2, ef: 1 }
+          },
+          paid: {}
+        }
+      },
+      w: {
+        bal: 145,
+        pu: 8,
+        log: [
+          { d: 'Recharge ₹200 → ₹220', t: '01 Dec' },
+          { d: 'Chai-Pass se Adrak Cutting −₹15', t: '02 Dec' }
+        ]
+      },
+      earn: 1240,
+      role: 'gate',
+      user: null,
+      cg: 'ADDA-402',
+      tab: 'split'
+    });
+
+    // Load & normalize state safely from localStorage
+    function normalizeState(raw) {
+      const base = seed();
+      if (!raw || typeof raw !== 'object') return base;
+      const merged = {
+        ...base,
+        ...raw,
+        shop: { ...base.shop, ...(raw.shop && typeof raw.shop === 'object' ? raw.shop : {}) },
+        cust: Array.isArray(raw.cust) && raw.cust.length ? raw.cust : base.cust,
+        groups: raw.groups && typeof raw.groups === 'object' ? raw.groups : base.groups,
+        w: {
+          ...base.w,
+          ...(raw.w && typeof raw.w === 'object' ? raw.w : {}),
+          bal: Number.isFinite(Number(raw?.w?.bal)) ? Number(raw.w.bal) : base.w.bal,
+          pu: Number.isFinite(Number(raw?.w?.pu)) ? Math.max(0, Math.min(10, Number(raw.w.pu))) : base.w.pu,
+          log: Array.isArray(raw?.w?.log) ? raw.w.log : base.w.log
+        },
+        earn: Number.isFinite(Number(raw.earn)) ? Number(raw.earn) : base.earn,
+        role: ['gate', 'owner', 'customer'].includes(raw.role) ? raw.role : 'gate',
+        tab: ['split', 'pass', 'khata'].includes(raw.tab) ? raw.tab : 'split'
+      };
+      if (merged.cg && !merged.groups[merged.cg]) {
+        const keys = Object.keys(merged.groups);
+        merged.cg = keys[0] || null;
+      }
+      return merged;
+    }
+
+    let S;
+    try {
+      S = normalizeState(JSON.parse(localStorage.getItem(K)));
+    } catch (e) {
+      S = seed();
+    }
+
+    let modal = '';
+    let msg = '';
+    let tt = null;
+    let vt = '';
+
+    function save() {
+      try {
+        localStorage.setItem(K, JSON.stringify(S));
+      } catch (e) {
+        // Ignore storage quota or private mode errors
+      }
+    }
+
+    const pend = (c) => (c && Array.isArray(c.l) ? c.l.reduce((s, x) => s + Number(x.a || 0), 0) : 0);
+    const tot = (m) => Object.entries(m || {}).reduce((s, [i, q]) => s + mi(i).p * Math.max(0, Number(q) || 0), 0);
+    const me = () => S.cust.find((c) => c.n === S.user) || S.cust[0] || null;
+
+    function toast(m) {
+      msg = m;
+      render();
+      clearTimeout(tt);
+      tt = setTimeout(() => {
+        msg = '';
+        render();
+      }, 2800);
+    }
+
+    function boom() {
+      const emojis = ['☕', '🎉', '✨', '🥟'];
+      for (let i = 0; i < 28; i++) {
+        const s = document.createElement('span');
+        s.className = 'cf';
+        s.textContent = emojis[i % emojis.length];
+        s.style.left = (Math.random() * 96) + 'vw';
+        s.style.animationDelay = (Math.random() * 0.6) + 's';
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), 3200);
+      }
+    }
+
+    // Parse Hinglish / English voice or text khata commands
+    function parse(raw) {
+      const clean = String(raw || '').trim();
+      if (!clean) {
+        toast('Pehle kuch boliye ya likhiye');
+        return;
+      }
+      const t = clean.toLowerCase();
+      const c = S.cust.find((item) => {
+        const first = item.n.split(' ')[0].toLowerCase();
+        return t.includes(first) || t.includes(item.n.toLowerCase());
+      });
+
+      if (!c) {
+        toast('😕 Naam nahi mila — customer ka naam bolo (Rahul, Amit, Sneha)');
+        return;
+      }
+
+      const wordsToNum = {
+        ek: 1, one: 1,
+        do: 2, two: 2,
+        teen: 3, three: 3,
+        char: 4, chaar: 4, four: 4,
+        paanch: 5, panch: 5, five: 5
+      };
+
+      if (/(de diye|de diya|jama|chuka|paid|clear)/.test(t)) {
+        const amtMatch = t.match(/(\d+)/);
+        if (!amtMatch) {
+          toast('Kitne rupaye jama hue? Amount bolo');
+          return;
+        }
+        const a = Math.max(1, parseInt(amtMatch[1], 10));
+        c.l.push({ d: 'Jama (cash)', a: -a, t: td() });
+        S.earn += a;
+        toast(`✅ ${c.n} ne ₹${a} diye. Baaki: ₹${pend(c)}`);
+        return;
+      }
+
+      let rest = t;
+      const found = {};
+      M.forEach((m) => {
+        const rx = new RegExp('(?:(\\d+|ek|one|do|two|teen|three|chaar|char|four|paanch|panch|five)\\s*)?(?:' + m.k + ')', 'gi');
+        rest = rest.replace(rx, (_, q) => {
+          const qty = q ? (wordsToNum[q.toLowerCase()] || Math.max(1, parseInt(q, 10) || 1)) : 1;
+          found[m.id] = (found[m.id] || 0) + qty;
+          return ' ';
+        });
+      });
+
+      const ids = Object.keys(found);
+      if (!ids.length) {
+        toast('😕 Item samajh nahi aaya — "Rahul ke 2 cutting chai 1 advance likh do" bolo');
+        return;
+      }
+
+      const a = tot(found);
+      c.l.push({
+        d: ids.map((id) => found[id] + ' ' + mi(id).s).join(', '),
+        a,
+        t: td()
+      });
+      toast(`📒 ${c.n}: ₹${a} likh diya. Kul baaki: ₹${pend(c)}`);
+    }
+
+    // Top sticky navigation bar and live tapri pulse strip
+    function bar() {
+      const r = S.role;
+      const sh = S.shop;
+      const navItems = [
+        ['gate', '🔑 Tapri Gate (Login)'],
+        ['owner', '👨‍🍳 Chaiwala Bhaiya (Owner)'],
+        ['customer', '📱 Adda Customer (QR)']
+      ];
+
+      return `
+        <div class="hd">
+          <div class="bar" role="navigation" aria-label="AddaOS Roles">
+            ${navItems.map(([k, l]) => `<button type="button" class="${r === k ? 'on' : ''}" data-a="role" data-v="${k}">${l}</button>`).join('')}
+          </div>
+          ${r !== 'gate' ? `
+            <div class="pulse">
+              <div class="row">
+                <span>
+                  <span class="tag ${sh.open ? '' : 'r'}">${sh.open ? '🟢 Dukaan Khuli Hai' : '🔴 Band Hai'}</span>
+                  &nbsp;👥 Bheed: <b>${E(sh.crowd)}</b>
+                  &nbsp;⏱️ Wait: <b>${E(sh.wait)}</b>
+                </span>
+                ${r === 'customer' ? '<button type="button" class="ch pa" data-a="pre">Pre-Order to Skip Bheed</button>' : ''}
+              </div>
+              ${sh.alert ? `<div class="al">${E(sh.alert)}</div>` : ''}
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    // Tapri Gate login screen
+    function gate() {
+      return `
+        <div class="sign">
+          <h1>Sharma Ji Ki Tapri</h1>
+          <div class="sub">Yahan Chai Nahi, Ehsaas Milta Hai</div>
+          <div>Ek Cutting Chai, Hazar Kahaniyan ☕</div>
+        </div>
+        <div class="two">
+          <div class="board">
+            <h2>👨‍🍳 Chaiwala Bhaiya Login (Owner)</h2>
+            <input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="4-digit PIN (1234)">
+            <button type="button" class="b" data-a="pin">PIN Se Kholo</button>
+            <button type="button" class="b alt" data-a="owner1">Enter Tapri Counter</button>
+          </div>
+          <div class="paper">
+            <h2>📱 Adda Regular Login (Customer)</h2>
+            <input id="cn" placeholder="Aapka naam">
+            <input id="cp" inputmode="tel" placeholder="Phone number">
+            <button type="button" class="b" data-a="cin">Adda Mein Aao</button>
+            <button type="button" class="b alt" data-a="rahul">Enter as Rahul Verma</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // Owner dashboard
+    function owner() {
+      const sh = S.shop;
+      const ud = S.cust.reduce((s, c) => s + Math.max(0, pend(c)), 0);
+      const cs = [...S.cust].sort((a, b) => pend(b) - pend(a));
+      const o = (a, v, l, on, rd) => `<button type="button" class="ch ${on ? 'on' : ''} ${rd ? 'rd' : ''}" data-a="${a}" data-v="${E(v)}">${l}</button>`;
+      const alerts = [
+        '🔥 Garma-Garam Samosa Ready',
+        '🧈 Fresh Bun Maska',
+        '🌧️ Baarish Special Pakode',
+        '☕ Tandoori Kulhad Batch Ready'
+      ];
+
+      return `
+        <div class="board">
+          <h2>📣 Nukkad Ki Khabar — Live Broadcast</h2>
+          <div>
+            ${o('open', '1', '🟢 Dukaan Khuli Hai', sh.open, false)}
+            ${o('open', '0', '🔴 Band Hai', !sh.open, true)}
+          </div>
+          <div>
+            Bheed:
+            ${[['Low', 'Low — Aaram Se Baitho'], ['Medium', 'Medium'], ['High', 'High Rush']].map(([v, l]) => o('crowd', v, l, sh.crowd === v, v === 'High')).join('')}
+          </div>
+          <div>
+            Wait:
+            ${['No Wait', '5 mins', '10+ mins'].map((v) => o('wait', v, v, sh.wait === v, false)).join('')}
+          </div>
+          <div>
+            ${alerts.map((v) => o('alert', v, v, sh.alert === v, false)).join('')}
+          </div>
+          <input id="ca" placeholder="Apna message likho...">
+          <button type="button" class="b alt" data-a="alertc">Broadcast Karo</button>
+          <button type="button" class="b" data-a="clr">Alert Hatao</button>
+        </div>
+
+        <div class="kpi">
+          <div>Aaj Ki Kamai<b>₹${S.earn}</b></div>
+          <div>Total Udhaar Baki<b style="color:var(--red)">₹${ud}</b></div>
+          <div>Active Adda Tables<b>${Object.keys(S.groups).length}</b></div>
+          <div>Chai-Pass Regulars<b>${S.cust.length}</b></div>
+        </div>
+
+        <div class="khata">
+          <h2>📕 Lal Kitab — Tapri Khata</h2>
+          <div class="pg">
+            <button type="button" class="b mic" data-a="mic">🎙️ Bol Kar Likhein (Voice Khata)</button>
+            <input id="vt" value="${E(vt)}" placeholder="Jaise: Rahul ke 2 cutting chai 1 advance likh do">
+            <button type="button" class="b g" data-a="vp">Bhaiya Likh Lena</button>
+            <br>
+            <button type="button" class="ch pa" data-a="vc" data-v="Rahul ke 2 cutting chai 1 advance likh do">Rahul ke 2 cutting chai 1 advance likh do</button>
+            <button type="button" class="ch pa" data-a="vc" data-v="Amit ne 50 rupaye de diye">Amit ne 50 rupaye de diye</button>
+            ${cs.map((c) => {
+              const p = pend(c);
+              return `
+                <div class="row" style="border-top:1px solid #e9b0b0;padding:4px 0">
+                  <span><b>${E(c.n)}</b> <small>${E(c.ph)}</small></span>
+                  <span>
+                    <b style="color:${p > 0 ? 'var(--red)' : 'var(--green)'}">₹${p}</b>
+                    <button type="button" class="b alt" data-a="add" data-v="${E(c.n)}">+ Add / Jama</button>
+                    <button type="button" class="b g" data-a="wa" data-v="${E(c.n)}">📲 Vasooli</button>
+                  </span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <div class="paper">
+          <h2>🤝 Live Adda Group Tabs</h2>
+          ${Object.entries(S.groups).map(([k, g]) => `
+            <div style="border-bottom:1px solid #d6c7a8;padding:8px 0">
+              <b>${E(k)} — ${E(g.name)}</b>
+              ${Object.entries(g.m || {}).map(([n, m]) => {
+                const itemsText = Object.entries(m || {}).filter(([, q]) => q > 0).map(([i, q]) => `${q} ${mi(i).s}`).join(', ') || '—';
+                return `
+                  <div class="row">
+                    <span>${E(n)}: ${E(itemsText)}</span>
+                    <b>₹${tot(m)}${g.paid && g.paid[n] ? ' ✅' : ''}</b>
+                  </div>
+                `;
+              }).join('')}
+              <div class="row" style="margin-top:4px">
+                <b>Total: ₹${Object.values(g.m || {}).reduce((s, m) => s + tot(m), 0)}</b>
+                <button type="button" class="b g" data-a="gclear" data-v="${E(k)}">Order Served &amp; Clear</button>
+              </div>
+            </div>
+          `).join('') || '<p>Koi table nahi. Sab khali hai 🪑</p>'}
+        </div>
+
+        <div class="paper">
+          <h2>🎫 Chai-Pass Wallet Counter</h2>
+          <p>Rahul ka pass: <b>₹${S.w.bal}</b> · ${S.w.pu}/10 kulhad</p>
+          <button type="button" class="b" data-a="owrech">Approve Pass Recharge (₹200 → ₹220)</button>
+          <button type="button" class="b alt" data-a="oscan">Scan Customer Pass (−₹15)</button>
+          ${S.w.log.slice(-5).reverse().map((l) => `
+            <div class="row"><span>${E(l.d)}</span><small>${E(l.t)}</small></div>
+          `).join('')}
+        </div>
+
+        <button type="button" class="b" data-a="poster">🖨️ Print Tapri QR Poster</button>
+        <button type="button" class="b r" data-a="reset">Reset Demo Data</button>
+      `;
+    }
+
+    // Customer dashboard
+    function cust() {
+      const c = me();
+      const g = S.cg && S.groups[S.cg] ? S.groups[S.cg] : null;
+      const T = [
+        ['split', '🤝 Adda Split'],
+        ['pass', '🎫 Mera Chai-Pass'],
+        ['khata', '📒 Mera Udhaar']
+      ];
+      let v = '';
+
+      if (S.tab === 'split') {
+        v += `
+          <div class="paper">
+            <h2>Doston Ka Hisaab</h2>
+            <button type="button" class="b" data-a="gnew">+ Naya Adda Tab Kholo</button>
+            <div class="row">
+              <input id="jc" style="flex:1;min-width:160px" placeholder="Code: ADDA-402">
+              <button type="button" class="b alt" data-a="gjoin">Join Karo</button>
+            </div>
+          </div>
+        `;
+
+        if (g) {
+          v += `
+            <div class="paper">
+              <h2>${E(S.cg)} — ${E(g.name)}</h2>
+              <p>
+                Bhai log nukkad aa jao, tab khul gaya hai! Code: <b>${E(S.cg)}</b>
+                <button type="button" class="ch pa" data-a="cp">📋 Invite Copy</button>
+              </p>
+              <div class="row">
+                <input id="fn" style="flex:1;min-width:160px" placeholder="Dost ka naam">
+                <button type="button" class="b" data-a="fadd">+ Add</button>
+              </div>
+              ${Object.entries(g.m || {}).map(([n, m]) => `
+                <div style="border-top:2px solid var(--ink);padding:8px 0">
+                  <div class="row">
+                    <b>${E(n)} — ₹${tot(m)} ${g.paid && g.paid[n] ? '✅' : ''}</b>
+                    <button type="button" class="b g" data-a="gpay" data-v="${E(n)}">Pay My Share via UPI</button>
+                  </div>
+                  <div class="grid">
+                    ${M.map((x) => `
+                      <span class="st">
+                        ${x.c}
+                        <small>${E(x.s)}</small>
+                        <button type="button" data-a="q" data-v="${E(n)}|${x.id}|-1" aria-label="kam">−</button>
+                        <span>${Number(m[x.id] || 0)}</span>
+                        <button type="button" data-a="q" data-v="${E(n)}|${x.id}|1" aria-label="zyada">+</button>
+                      </span>
+                    `).join('')}
+                  </div>
+                </div>
+              `).join('')}
+              <div class="row" style="border-top:3px double var(--ink);padding-top:8px">
+                <h3>Grand Total</h3>
+                <h3>₹${Object.values(g.m || {}).reduce((s, m) => s + tot(m), 0)}</h3>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      if (S.tab === 'pass') {
+        const f = S.w.pu >= 10;
+        v = `
+          <div class="card">
+            <div class="row"><b>☕ CHAI-PASS · Sharma Ji Ki Tapri</b><span>VIP</span></div>
+            <big>₹${S.w.bal}</big>
+            <div class="punch">
+              ${Array.from({ length: 10 }, (_, i) => `<span class="${i < S.w.pu ? 'f' : ''}">${i < S.w.pu ? '☕' : ''}</span>`).join('')}
+            </div>
+            <b>${f ? '🎉 10/10 pura! Free Cutting Chai + Bun Maska unlock' : `${S.w.pu}/10 — Bas ${10 - S.w.pu} chai aur — 11th Cutting Chai + Bun Maska Bilkul FREE!`}</b>
+            ${f ? '<br><button type="button" class="b alt" data-a="claim">Claim Free Cutting Chai + Bun Maska</button>' : ''}
+          </div>
+          <div class="paper">
+            <h3>Recharge Karo</h3>
+            <button type="button" class="b" data-a="rech" data-v="200|220">Pay ₹200 → Get ₹220</button>
+            <button type="button" class="b alt" data-a="rech" data-v="500|575">Pay ₹500 → Get ₹575</button>
+          </div>
+          <div class="paper">
+            <h3>1-Tap Order from Pass (bina UPI PIN)</h3>
+            <div class="grid">
+              ${M.filter((x) => x.c !== '🚬').map((x) => `
+                <button type="button" class="ch pa" data-a="po" data-v="${x.id}">${x.c} ${E(x.s)} ₹${x.p}</button>
+              `).join('')}
+            </div>
+            ${S.w.log.slice(-4).reverse().map((l) => `
+              <div class="row"><small>${E(l.d)}</small><small>${E(l.t)}</small></div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      if (S.tab === 'khata') {
+        const p = c ? pend(c) : 0;
+        v = `
+          <div class="khata">
+            <h2>📒 Mera Udhaar — ${c ? E(c.n) : ''}</h2>
+            <div class="pg">
+              <h2 style="color:${p > 0 ? 'var(--red)' : 'var(--green)'}">₹${p} ${p > 0 ? 'baaki' : '— Hisaab saaf! 🎉'}</h2>
+              ${(c ? c.l : []).slice().reverse().map((x) => `
+                <div class="row">
+                  <span>${E(x.t)} · ${E(x.d)}</span>
+                  <b style="color:${x.a < 0 ? 'var(--green)' : 'var(--red)'}">${x.a < 0 ? '−' : ''}₹${Math.abs(x.a)}</b>
+                </div>
+              `).join('')}
+              ${p > 0 ? '<button type="button" class="b g" data-a="clear">Clear Full Udhaar Now</button>' : ''}
+              <p><small>Udhaar Ek Jaadu Hai — chukane pe hi khatam hota hai.</small></p>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="tabs">
+          ${T.map(([k, l]) => `<button type="button" class="${S.tab === k ? 'on' : ''}" data-a="tab" data-v="${k}">${l}</button>`).join('')}
+        </div>
+        ${v}
+        <button type="button" class="b r" data-a="reset">Reset Demo Data</button>
+      `;
+    }
+
+    // Full DOM render & state persistence
+    function render() {
+      save();
+      const v = S.role;
+      const bodyView = v === 'owner' ? owner() : v === 'customer' ? cust() : gate();
+      $('#app').innerHTML =
+        bar() +
+        `<main class="wrap">${bodyView}</main>` +
+        (modal ? `<div class="ov" data-a="x" role="dialog" aria-modal="true"><div class="md">${modal}<button type="button" class="b" data-a="x">Band Karo</button></div></div>` : '') +
+        (msg ? `<div class="toast" role="status">${E(msg)}</div>` : '');
+    }
+
+    const upi = (a, n) => `upi://pay?pa=${UPI}&pn=Sharma%20Ji%20Ki%20Tapri&am=${Math.max(0, Number(a) || 0)}&cu=INR&tn=${encodeURIComponent(n || 'AddaOS')}`;
+
+    // Action dispatcher for all buttons and controls
+    function act(a, v) {
+      const sh = S.shop;
+      const val = (id) => {
+        const el = $('#' + id);
+        return el ? el.value : '';
+      };
+
+      switch (a) {
+        case 'x':
+          modal = '';
+          break;
+
+        case 'role':
+          S.role = v;
+          if (v !== 'gate') {
+            try {
+              location.hash = v;
+            } catch (e) {}
+            if (v === 'customer' && !S.user) {
+              S.user = (S.cust[0] && S.cust[0].n) || 'Rahul Verma';
+            }
+          } else {
+            try {
+              history.replaceState(null, '', location.pathname + location.search);
+            } catch (e) {}
+          }
+          break;
+
+        case 'pin':
+          if (val('pin').trim() !== '1234') {
+            toast('❌ Galat PIN — 1234 try karo');
+            return;
+          }
+          S.role = 'owner';
+          try { location.hash = 'owner'; } catch (e) {}
+          break;
+
+        case 'owner1':
+          S.role = 'owner';
+          try { location.hash = 'owner'; } catch (e) {}
+          break;
+
+        case 'rahul': {
+          const rahul = S.cust.find((item) => item.n === 'Rahul Verma');
+          S.user = rahul ? rahul.n : 'Rahul Verma';
+          S.role = 'customer';
+          try { location.hash = 'customer'; } catch (e) {}
+          break;
+        }
+
+        case 'cin': {
+          const n = val('cn').trim();
+          const p = val('cp').replace(/\D/g, '').trim();
+          if (!n || p.length < 10) {
+            toast('Naam aur 10-digit phone number daalo');
+            return;
+          }
+          let existing = S.cust.find((item) => item.ph === p || item.n.toLowerCase() === n.toLowerCase());
+          if (!existing) {
+            existing = { n, ph: p.slice(-10), l: [] };
+            S.cust.push(existing);
+          }
+          S.user = existing.n;
+          S.role = 'customer';
+          try { location.hash = 'customer'; } catch (e) {}
+          break;
+        }
+
+        case 'open':
+          sh.open = v === '1' || v === true;
+          break;
+
+        case 'crowd':
+          sh.crowd = v;
+          break;
+
+        case 'wait':
+          sh.wait = v;
+          break;
+
+        case 'alert':
+          sh.alert = v;
+          break;
+
+        case 'alertc': {
+          const customMsg = val('ca').trim();
+          if (!customMsg) {
+            toast('Message to likho');
+            return;
+          }
+          sh.alert = customMsg;
+          break;
+        }
+
+        case 'clr':
+          sh.alert = '';
+          break;
+
+        case 'vc':
+          vt = v;
+          parse(v);
+          return;
+
+        case 'vp':
+          vt = val('vt');
+          parse(vt);
+          return;
+
+        case 'mic': {
+          const R = window.SpeechRecognition || window.webkitSpeechRecognition;
+          if (!R) {
+            toast('Is browser mein voice nahi — chips ya typing use karo');
+            return;
+          }
+          try {
+            const rec = new R();
+            rec.lang = 'en-IN';
+            rec.onresult = (ev) => {
+              vt = ev.results[0][0].transcript;
+              parse(vt);
+            };
+            rec.onerror = () => {
+              toast('Mic nahi chala — permission check karo');
+            };
+            rec.start();
+            toast('🎙️ Boliye, bhaiya sun rahe hain...');
+          } catch (e) {
+            toast('Mic start nahi ho saka — typing use karo');
+          }
+          return;
+        }
+
+        case 'add':
+          modal = `
+            <h3>${E(v)} — Khata</h3>
+            <select id="mi">
+              ${M.map((item) => `<option value="${item.id}">${item.c} ${E(item.n)} ₹${item.p}</option>`).join('')}
+            </select>
+            <input id="mq" type="number" value="1" min="1" placeholder="Quantity">
+            <button type="button" class="b" data-a="addi" data-v="${E(v)}">Udhaar Likho</button>
+            <input id="ma" type="number" min="1" placeholder="Jama amount ₹">
+            <button type="button" class="b g" data-a="jama" data-v="${E(v)}">Jama Karein</button>
+          `;
+          break;
+
+        case 'addi': {
+          const c = S.cust.find((item) => item.n === v);
+          if (!c) return;
+          const item = mi(val('mi'));
+          const q = Math.max(1, parseInt(val('mq'), 10) || 1);
+          const amt = item.p * q;
+          c.l.push({ d: `${q} ${item.s}`, a: amt, t: td() });
+          modal = '';
+          toast(`📒 ₹${amt} likh diya`);
+          return;
+        }
+
+        case 'jama': {
+          const c = S.cust.find((item) => item.n === v);
+          if (!c) return;
+          const amt = parseInt(val('ma'), 10);
+          if (!(amt > 0)) {
+            toast('Sahi jama amount daalo');
+            return;
+          }
+          c.l.push({ d: 'Jama (cash)', a: -amt, t: td() });
+          S.earn += amt;
+          modal = '';
+          toast(`✅ ₹${amt} jama. Baaki ₹${pend(c)}`);
+          return;
+        }
+
+        case 'wa': {
+          const c = S.cust.find((item) => item.n === v);
+          if (!c) return;
+          const p = pend(c);
+          const lines = c.l.filter((x) => x.a > 0).map((x) => `• ${x.d} — ₹${x.a}`).join('\n');
+          const tx =
+            `Namaste ${c.n} ji 🙏\n` +
+            `Sharma Ji Ki Tapri se vasooli reminder:\n` +
+            `${lines || '• Purana hisaab'}\n` +
+            `Total baaki: ₹${p}\n` +
+            `UPI se chukao: ${upi(p, 'Udhaar')}\n` +
+            `Udhaar ek jaadu hai, par chukana bhi zaroori hai 😄`;
+          const phoneDigits = String(c.ph || '').replace(/\D/g, '').slice(-10) || '9876543210';
+          modal = `
+            <h3>📲 WhatsApp Preview</h3>
+            <pre>${E(tx)}</pre>
+            <a class="b g" style="display:inline-block;text-decoration:none" target="_blank" rel="noopener noreferrer" href="https://wa.me/91${phoneDigits}?text=${encodeURIComponent(tx)}">WhatsApp Kholo</a>
+          `;
+          break;
+        }
+
+        case 'gclear':
+          delete S.groups[v];
+          if (S.cg === v) {
+            const rem = Object.keys(S.groups);
+            S.cg = rem[0] || null;
+          }
+          toast('✅ Order served, tab clear');
+          return;
+
+        case 'gnew': {
+          let code = 'ADDA-' + Math.floor(100 + Math.random() * 900);
+          while (S.groups[code]) {
+            code = 'ADDA-' + Math.floor(100 + Math.random() * 900);
+          }
+          const starter = (S.user || 'Main').split(' ')[0] || 'Main';
+          S.groups[code] = {
+            name: 'Naya Adda',
+            m: { [starter]: {} },
+            paid: {}
+          };
+          S.cg = code;
+          toast('Tab khul gaya: ' + code);
+          return;
+        }
+
+        case 'gjoin': {
+          const k = val('jc').trim().toUpperCase();
+          if (!k || !S.groups[k]) {
+            toast('Ye code nahi mila — ADDA-402 ya naya tab try karo');
+            return;
+          }
+          S.cg = k;
+          toast('Joined ' + k);
+          break;
+        }
+
+        case 'cp': {
+          if (!S.cg) return;
+          const tx = `Bhai log nukkad aa jao, tab khul gaya hai! Code: ${S.cg} ☕`;
+          let copied = false;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(tx).catch(() => {});
+            copied = true;
+          }
+          if (!copied) {
+            try {
+              const ta = document.createElement('textarea');
+              ta.value = tx;
+              ta.style.position = 'fixed';
+              ta.style.opacity = '0';
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand('copy');
+              document.body.removeChild(ta);
+            } catch (e) {}
+          }
+          toast('Invite copy ho gaya');
+          return;
+        }
+
+        case 'fadd': {
+          if (!S.cg || !S.groups[S.cg]) return;
+          const friendName = val('fn').trim();
+          if (!friendName) {
+            toast('Dost ka naam likho');
+            return;
+          }
+          S.groups[S.cg].m[friendName] = S.groups[S.cg].m[friendName] || {};
+          break;
+        }
+
+        case 'q': {
+          if (!S.cg || !S.groups[S.cg]) return;
+          const [n, i, d] = String(v).split('|');
+          const memberMap = S.groups[S.cg].m[n];
+          if (!memberMap) return;
+          memberMap[i] = Math.max(0, (Number(memberMap[i]) || 0) + (parseInt(d, 10) || 0));
+          if (memberMap[i] === 0) delete memberMap[i];
+          if (S.groups[S.cg].paid) delete S.groups[S.cg].paid[n];
+          break;
+        }
+
+        case 'gpay': {
+          if (!S.cg || !S.groups[S.cg]) return;
+          const memberMap = S.groups[S.cg].m[v] || {};
+          const amount = tot(memberMap);
+          modal = `
+            <h3>${E(v)} ka share: ₹${amount}</h3>
+            <p>UPI ID: <b>${UPI}</b></p>
+            <pre>${E(upi(amount, S.cg))}</pre>
+            <button type="button" class="b g" data-a="gpaid" data-v="${E(v)}">Maine Pay Kar Diya</button>
+          `;
+          break;
+        }
+
+        case 'gpaid': {
+          if (!S.cg || !S.groups[S.cg]) return;
+          const amount = tot(S.groups[S.cg].m[v] || {});
+          S.groups[S.cg].paid = S.groups[S.cg].paid || {};
+          S.groups[S.cg].paid[v] = 1;
+          S.earn += amount;
+          modal = '';
+          toast('✅ Share chuka diya');
+          return;
+        }
+
+        case 'tab':
+          S.tab = v;
+          break;
+
+        case 'rech': {
+          const [p, g] = String(v).split('|').map((x) => parseInt(x, 10) || 0);
+          S.w.bal += g;
+          S.w.log.push({ d: `Recharge ₹${p} → ₹${g}`, t: td() });
+          S.earn += p;
+          toast(`🎫 ₹${g} pass mein jud gaye`);
+          return;
+        }
+
+        case 'po': {
+          const item = mi(v);
+          if (S.w.bal < item.p) {
+            toast('Balance kam hai — recharge karo');
+            return;
+          }
+          S.w.bal -= item.p;
+          S.earn += item.p;
+          S.w.pu = Math.min(10, S.w.pu + 1);
+          S.w.log.push({ d: `${item.s} −₹${item.p}`, t: td() });
+          if (S.w.pu === 10) boom();
+          toast(`☕ ${item.s} ready! Kulhad stamp lag gaya`);
+          return;
+        }
+
+        case 'claim':
+          S.w.pu = 0;
+          S.w.log.push({ d: 'Free Cutting Chai + Bun Maska claimed', t: td() });
+          boom();
+          toast('🎉 Free chai + bun maska — nosh karo!');
+          return;
+
+        case 'owrech':
+          S.w.bal += 220;
+          S.earn += 200;
+          S.w.log.push({ d: 'Recharge ₹200 → ₹220 (owner approved)', t: td() });
+          toast('✅ Pass recharge approve');
+          return;
+
+        case 'oscan':
+          if (S.w.bal < 15) {
+            toast('Pass mein balance kam hai');
+            return;
+          }
+          S.w.bal -= 15;
+          S.earn += 15;
+          S.w.pu = Math.min(10, S.w.pu + 1);
+          S.w.log.push({ d: 'Pass scan: Adrak Cutting −₹15', t: td() });
+          toast('☕ Pass scan ho gaya');
+          return;
+
+        case 'clear': {
+          const c = me();
+          if (!c) return;
+          const p = pend(c);
+          if (p <= 0) {
+            toast('Udhaar pehle hi ₹0 hai!');
+            return;
+          }
+          c.l.push({ d: 'Jama (UPI) — poora udhaar clear', a: -p, t: td() });
+          S.earn += p;
+          toast('🎉 Udhaar ₹0! Dil khush');
+          return;
+        }
+
+        case 'pre':
+          toast('📦 Pre-order bhej diya — bheed se pehle ready!');
+          return;
+
+        case 'poster': {
+          let q = '';
+          try {
+            const targetUrl = location.href.split('#')[0] + '#customer';
+            const z = qrcode(0, 'M');
+            z.addData(targetUrl);
+            z.make();
+            q = z.createSvgTag(4, 0);
+          } catch (e) {
+            q = '<p>QR load nahi hua</p>';
+          }
+          modal = `
+            <div class="poster">
+              <h2 style="color:var(--gold)">Sharma Ji Ki Tapri</h2>
+              <div>Ek Cutting Chai, Hazar Kahaniyan</div>
+              ${q}
+              <h3>Scan Karein: Group Split • Chai-Pass • Live Menu</h3>
+              <small>Poster ko PDF/print ke liye screenshot ya export karein</small>
+            </div>
+          `;
+          break;
+        }
+
+        case 'reset':
+          try {
+            localStorage.removeItem(K);
+          } catch (e) {}
+          S = seed();
+          vt = '';
+          modal = '';
+          try {
+            history.replaceState(null, '', location.pathname + location.search);
+          } catch (e) {}
+          toast('Demo data reset ho gaya');
+          return;
+      }
+
+      render();
+    }
+
+    // Event listeners for clicks, voice input box, and URL hash navigation
+    document.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-a]');
+      if (!b) return;
+      if (b.classList.contains('ov') && e.target !== b) return;
+      act(b.dataset.a, b.dataset.v);
+    });
+
+    document.addEventListener('input', (e) => {
+      if (e.target && e.target.id === 'vt') {
+        vt = e.target.value;
+      }
+    });
+
+    function syncHashRole() {
+      const h = location.hash.replace(/^#/, '').toLowerCase();
+      if ((h === 'owner' || h === 'customer') && S.role !== h) {
+        S.role = h;
+        if (h === 'customer' && !S.user) {
+          S.user = (S.cust[0] && S.cust[0].n) || 'Rahul Verma';
+        }
+        render();
+      }
+    }
+
+    window.addEventListener('hashchange', syncHashRole);
+
+    syncHashRole();
+    render();
+  </script>
+</body>
+</html>
