@@ -722,6 +722,8 @@
 
     // Replace parse() and add normSpeech() + rec state right above bar()
     let rec = null, listening = false;
+    let rawVoice = '';
+
     
     function normSpeech(s) {
       const devNums = {
@@ -860,7 +862,7 @@
     function parse(raw) {
       const t = normSpeech(raw);
       const c = S.cust.find(c => t.includes(c.n.split(' ')[0].toLowerCase()));
-      if (!c) return toast(`😕 Naam nahi mila ("${raw}") — customer ka naam bolo`);
+      if (!c) return toast(`😕 Naam nahi mila ("${raw}" | heard: "${rawVoice}")`);
     
       if (/\bjama\b/.test(t)) {
         const n = t.match(/(\d+)/);
@@ -1320,15 +1322,19 @@
         
           rec.onresult = e => {
             const res = e.results[e.results.length - 1];
-            const alts = Array.from(res, alt => alt.transcript.trim());
-            // Pick the alternative that best matches customer names + menu keywords
+            const alts = Array.from(res, alt => alt.transcript.trim()).filter(Boolean);
             alts.sort((a, b) => scoreTranscript(b) - scoreTranscript(a));
-            vt = alts[0] || '';
+          
+            rawVoice = alts[0] || '';
+            const hinglish = normSpeech(rawVoice);
+          
+            vt = hinglish;
             const box = $('#vt');
-            if (box) box.value = vt;
+            if (box) box.value = hinglish;
+          
             if (res.isFinal) {
               listening = false;
-              parse(vt);
+              parse(hinglish);
             }
           };
         
