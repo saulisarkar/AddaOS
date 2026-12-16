@@ -720,71 +720,73 @@
       }
     }
 
-    // Parse Hinglish / English voice or text khata commands
-    function parse(raw) {
-      const clean = String(raw || '').trim();
-      if (!clean) {
-        toast('Pehle kuch boliye ya likhiye');
-        return;
-      }
-      const t = clean.toLowerCase();
-      const c = S.cust.find((item) => {
-        const first = item.n.split(' ')[0].toLowerCase();
-        return t.includes(first) || t.includes(item.n.toLowerCase());
+    // Replace parse() and add normSpeech() + rec state right above bar()
+    let rec = null, listening = false;
+    
+    function normSpeech(s) {
+      const devNums = {'०':'0','१':'1','२':'2','३':'3','४':'4','५':'5','६':'6','७':'7','८':'8','९':'9'};
+      return String(s || '')
+        .toLowerCase()
+        .replace(/[०-९]/g, d => devNums[d])
+        .replace(/₹|rs\.?|rupees?|rupaye/g, ' ')
+        .replace(/\b(one|ek|एक)\b/g, '1')
+        .replace(/\b(two|do|दो)\b/g, '2')
+        .replace(/\b(three|teen|तीन)\b/g, '3')
+        .replace(/\b(four|char|chaar|चार)\b/g, '4')
+        .replace(/\b(five|paanch|panch|पांच|पाँच)\b/g, '5')
+        .replace(/\b(six|chhe|छह)\b/g, '6')
+        .replace(/\b(ten|das|दस)\b/g, '10')
+        .replace(/cutting\s*(try|chai|chay|chae)/g, 'cutting chai')
+        .replace(/\badvanced\b/g, 'advance')
+        .replace(/\bsamosas\b/g, 'samosa')
+        .replace(/\bmaggi[e]?\b/g, 'maggi')
+        .replace(/\b(dediya|de\s*diya|de\s*diye|jama\s*karo|jama\s*kiya|paid)\b/g, 'jama')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+    
+    function scoreTranscript(raw) {
+      const t = normSpeech(raw);
+      let score = 0;
+      if (S.cust.some(c => t.includes(c.n.split(' ')[0].toLowerCase()))) score += 5;
+      if (/\bjama\b/.test(t) && /\d+/.test(t)) score += 4;
+      M.forEach(m => {
+        if (new RegExp('(?:' + m.k + ')', 'i').test(t)) score += 3;
       });
-
-      if (!c) {
-        toast('😕 Naam nahi mila — customer ka naam bolo (Rahul, Amit, Sneha)');
-        return;
-      }
-
-      const wordsToNum = {
-        ek: 1, one: 1,
-        do: 2, two: 2,
-        teen: 3, three: 3,
-        char: 4, chaar: 4, four: 4,
-        paanch: 5, panch: 5, five: 5
-      };
-
-      if (/(de diye|de diya|jama|chuka|paid|clear)/.test(t)) {
-        const amtMatch = t.match(/(\d+)/);
-        if (!amtMatch) {
-          toast('Kitne rupaye jama hue? Amount bolo');
-          return;
-        }
-        const a = Math.max(1, parseInt(amtMatch[1], 10));
+      return score;
+    }
+    
+    function parse(raw) {
+      const t = normSpeech(raw);
+      const c = S.cust.find(c => t.includes(c.n.split(' ')[0].toLowerCase()));
+      if (!c) return toast(`😕 Naam nahi mila ("${raw}") — Rahul, Amit ya Sneha bolo`);
+    
+      if (/\bjama\b/.test(t)) {
+        const n = t.match(/(\d+)/);
+        if (!n) return toast('Kitne rupaye? Amount bolo (jaise: "Amit ne 50 jama kiye")');
+        const a = +n[1];
         c.l.push({ d: 'Jama (cash)', a: -a, t: td() });
         S.earn += a;
-        toast(`✅ ${c.n} ne ₹${a} diye. Baaki: ₹${pend(c)}`);
-        return;
+        return toast(`✅ ${c.n} ne ₹${a} diye. Baaki: ₹${pend(c)}`);
       }
-
-      let rest = t;
-      const found = {};
-      M.forEach((m) => {
-        const rx = new RegExp('(?:(\\d+|ek|one|do|two|teen|three|chaar|char|four|paanch|panch|five)\\s*)?(?:' + m.k + ')', 'gi');
-        rest = rest.replace(rx, (_, q) => {
-          const qty = q ? (wordsToNum[q.toLowerCase()] || Math.max(1, parseInt(q, 10) || 1)) : 1;
-          found[m.id] = (found[m.id] || 0) + qty;
-          return ' ';
-        });
+    
+      let rest = t, f = {};
+      M.forEach(m => {
+        rest = rest.replace(
+          new RegExp('(?:(\\d+)\\s*)?(?:' + m.k + ')s?', 'g'),
+          (_, q) => {
+            f[m.id] = (f[m.id] || 0) + (q ? +q : 1);
+            return ' ';
+          }
+        );
       });
-
-      const ids = Object.keys(found);
-      if (!ids.length) {
-        toast('😕 Item samajh nahi aaya — "Rahul ke 2 cutting chai 1 advance likh do" bolo');
-        return;
-      }
-
-      const a = tot(found);
-      c.l.push({
-        d: ids.map((id) => found[id] + ' ' + mi(id).s).join(', '),
-        a,
-        t: td()
-      });
+    
+      const ids = Object.keys(f);
+      if (!ids.length) return toast(`😕 Item samajh nahi aaya ("${raw}")`);
+      const a = tot(f);
+      c.l.push({ d: ids.map(i => f[i] + ' ' + mi(i).s).join(', '), a, t: td() });
       toast(`📒 ${c.n}: ₹${a} likh diya. Kul baaki: ₹${pend(c)}`);
     }
-
     // Top sticky navigation bar and live tapri pulse strip
     function bar() {
       const r = S.role;
@@ -1196,26 +1198,47 @@
 
         case 'mic': {
           const R = window.SpeechRecognition || window.webkitSpeechRecognition;
-          if (!R) {
-            toast('Is browser mein voice nahi — chips ya typing use karo');
-            return;
+          if (!R) return toast('Is browser mein voice support nahi — Chrome ya Edge use karo');
+          if (listening && rec) {
+            rec.stop();
+            listening = false;
+            return toast('⏹️ Mic band kar diya');
           }
-          try {
-            const rec = new R();
-            rec.lang = 'en-IN';
-            rec.onresult = (ev) => {
-              vt = ev.results[0][0].transcript;
+          rec = new R();
+          rec.lang = 'en-IN';
+          rec.continuous = false;
+          rec.interimResults = true;
+          rec.maxAlternatives = 5;
+          listening = true;
+        
+          rec.onresult = e => {
+            const res = e.results[e.results.length - 1];
+            const alts = Array.from(res, alt => alt.transcript.trim());
+            // Pick the alternative that best matches customer names + menu keywords
+            alts.sort((a, b) => scoreTranscript(b) - scoreTranscript(a));
+            vt = alts[0] || '';
+            const box = $('#vt');
+            if (box) box.value = vt;
+            if (res.isFinal) {
+              listening = false;
               parse(vt);
+            }
+          };
+        
+          rec.onerror = e => {
+            listening = false;
+            const map = {
+              'not-allowed': 'Mic permission blocked hai — browser lock icon se Allow karo',
+              'no-speech': 'Kuch sunai nahi diya — mic ke paas thoda zor se bolo',
+              'audio-capture': 'Mic device nahi mila',
+              'network': 'Speech server network error — internet check karo'
             };
-            rec.onerror = () => {
-              toast('Mic nahi chala — permission check karo');
-            };
-            rec.start();
-            toast('🎙️ Boliye, bhaiya sun rahe hain...');
-          } catch (e) {
-            toast('Mic start nahi ho saka — typing use karo');
-          }
-          return;
+            toast('⚠️ ' + (map[e.error] || `Voice error: ${e.error}`));
+          };
+        
+          rec.onend = () => { listening = false; };
+          rec.start();
+          return toast('🎙️ Sun raha hoon... (jaise: "Rahul ke 2 cutting chai 1 advance")');
         }
 
         case 'add':
