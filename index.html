@@ -724,30 +724,126 @@
     let rec = null, listening = false;
     
     function normSpeech(s) {
-      const devNums = {'०':'0','१':'1','२':'2','३':'3','४':'4','५':'5','६':'6','७':'7','८':'8','९':'9'};
-      return String(s || '')
+      const devNums = {
+        '०': '0', '१': '1', '२': '2', '३': '3', '४': '4',
+        '५': '5', '६': '6', '७': '7', '८': '8', '९': '9'
+      };
+    
+      // ~35 common names (Latin + Devanagari -> canonical lowercase ASCII)
+      const names = [
+        ['rahul', ['rahul', 'राहुल', 'राहुलजी']],
+        ['amit', ['amit', 'अमित', 'अमितजी']],
+        ['sneha', ['sneha', 'स्नेहा', 'सनेहा']],
+        ['rohan', ['rohan', 'रोहन']],
+        ['kabir', ['kabir', 'कबीर']],
+        ['vikram', ['vikram', 'विक्रम']],
+        ['priya', ['priya', 'प्रिया']],
+        ['ankit', ['ankit', 'अंकित']],
+        ['rohit', ['rohit', 'रोहित']],
+        ['pooja', ['pooja', 'puja', 'पूजा']],
+        ['neha', ['neha', 'नेहा']],
+        ['aman', ['aman', 'अमन']],
+        ['arjun', ['arjun', 'अर्जुन']],
+        ['nikhil', ['nikhil', 'निखिल']],
+        ['sachin', ['sachin', 'सचिन']],
+        ['deepak', ['deepak', 'dipak', 'दीपक']],
+        ['manish', ['manish', 'मनीष']],
+        ['sumit', ['sumit', 'सुमित']],
+        ['vivek', ['vivek', 'विवेक']],
+        ['kunal', ['kunal', 'कुणाल']],
+        ['gaurav', ['gaurav', 'गौरव']],
+        ['saurabh', ['saurabh', 'sourabh', 'सौरभ']],
+        ['abhishek', ['abhishek', 'अभिषेक']],
+        ['ananya', ['ananya', 'अनन्या']],
+        ['divya', ['divya', 'दिव्या']],
+        ['kavita', ['kavita', 'कविता']],
+        ['monika', ['monika', 'मोनिका']],
+        ['ravi', ['ravi', 'रवि']],
+        ['ajay', ['ajay', 'अजय']],
+        ['vijay', ['vijay', 'विजय']],
+        ['sanjay', ['sanjay', 'संजय']],
+        ['rajesh', ['rajesh', 'राजेश']],
+        ['sunil', ['sunil', 'सुनील']],
+        ['anil', ['anil', 'अनिल']],
+        ['sharma', ['sharma', 'शर्मा', 'शर्माजी']]
+      ];
+    
+      // ~35 numbers & amounts (English, Hinglish, Devanagari)
+      const nums = [
+        ['1', ['one', 'ek', 'एक', 'एको']],
+        ['2', ['two', 'do', 'दो', 'दुई']],
+        ['3', ['three', 'teen', 'तीन']],
+        ['4', ['four', 'char', 'chaar', 'चार']],
+        ['5', ['five', 'paanch', 'panch', 'पांच', 'पाँच']],
+        ['6', ['six', 'chhe', 'chhah', 'छह', 'छे', 'छः']],
+        ['7', ['seven', 'saat', 'सात']],
+        ['8', ['eight', 'aath', 'आठ']],
+        ['9', ['nine', 'nau', 'no', 'नौ']],
+        ['10', ['ten', 'das', 'दस', 'दश']],
+        ['11', ['eleven', 'gyarah', 'ग्यारह', 'ग्यारा']],
+        ['12', ['twelve', 'barah', 'बारह', 'बारा']],
+        ['15', ['fifteen', 'pandrah', 'पंद्रह', 'पन्द्रह']],
+        ['20', ['twenty', 'bees', 'बीस']],
+        ['25', ['twenty five', 'pachchis', 'pacchis', 'पच्चीस']],
+        ['30', ['thirty', 'tees', 'तीस']],
+        ['40', ['forty', 'chalis', 'chaalis', 'चालीस']],
+        ['50', ['fifty', 'pachaas', 'pachas', 'पचास']],
+        ['60', ['sixty', 'saath', 'साठ']],
+        ['70', ['seventy', 'sattar', 'सत्तर']],
+        ['80', ['eighty', 'assi', 'अस्सी']],
+        ['90', ['ninety', 'nabbe', 'नब्बे']],
+        ['100', ['hundred', 'sau', 'so', 'सौ', 'सॉ']]
+      ];
+    
+      // ~45 menu items, ASR slip-ups, and payment/jama phrases
+      const phrases = [
+        // Cutting / Adrak / Elaichi / Kulhad / Lemon Tea
+        ['cutting chai', ['cutting chai', 'cutting try', 'cutting chay', 'cutting chae', 'kating chai', 'कटिंग चाय', 'कटिंग', 'कट्टिंग']],
+        ['adrak', ['adrak chai', 'adrak', 'ginger chai', 'ginger tea', 'अदरक चाय', 'अदरक']],
+        ['elaichi', ['elaichi chai', 'elaichi', 'ilaychi', 'cardamom chai', 'इलायची चाय', 'इलायची', 'इलाइची']],
+        ['tandoori', ['tandoori kulhad chai', 'tandoori chai', 'tandoori', 'kulhad chai', 'kulhad', 'तंदूरी चाय', 'तंदूरी', 'कुल्हड़ चाय', 'कुल्हड़', 'कुल्लड़']],
+        ['lemon', ['lemon iced tea', 'lemon tea', 'iced tea', 'nimbu chai', 'लेमन टी', 'नींबू चाय']],
+    
+        // Snacks & Maggi
+        ['bun maska', ['bun maska', 'bun muska', 'makhan bun maska', 'makhan bun', 'maska bun', 'bun', 'बन मस्का', 'मस्का बन', 'मस्का', 'बन']],
+        ['samosa', ['samosa', 'samosas', 'samosaa', 'samosa chana', 'समोसा', 'समोसे']],
+        ['maggi', ['maggi', 'maggie', 'cheese maggi', 'pahadi maggi', 'pahadi cheese maggi', 'मैगी', 'मेगी', 'चीज मैगी', 'पहाड़ी मैगी']],
+        ['parle', ['parle g', 'parle-g', 'parle', 'biscuit', 'parle pack', 'पारले जी', 'पारले', 'बिस्किट']],
+    
+        // Cigarettes / variants
+        ['classic', ['classic regular', 'classic mild', 'classic', 'क्लासिक']],
+        ['advance', ['marlboro advance', 'advanced', 'advance', 'marlboro', 'malboro', 'एडवांस', 'मार्लबोरो']],
+        ['gold flake', ['gold flake kings', 'gold flake', 'goldflake', 'gold', 'flake', 'गोल्ड फ्लेक', 'गोल्ड']],
+    
+        // Payment / Jama / Udhaar settled
+        ['jama', [
+          'jama', 'jama karo', 'jama kiya', 'jama kar diye', 'jama kar diya',
+          'de diye', 'de diya', 'dediya', 'dediye', 'de do', 'de de',
+          'chuka', 'chuka diya', 'chuka diye', 'paid', 'payment', 'hisab clear',
+          'जमा', 'जमा करो', 'जमा किया', 'जमा कर दिए', 'दे दिए', 'दे दिया', 'दे दो', 'चुका दिए', 'पैसे दे दिए'
+        ]]
+      ];
+    
+      const esc = x => String(x).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const wordRe = list => new RegExp('(?:^|[^\\p{L}\\p{N}_])(?:' + list.map(esc).join('|') + ')(?=$|[^\\p{L}\\p{N}_])', 'giu');
+    
+      let out = String(s || '')
         .toLowerCase()
         .replace(/[०-९]/g, d => devNums[d])
-        .replace(/₹|rs\.?|rupees?|rupaye|रुपये|रुपए/g, ' ')
-        .replace(/\b(one|ek|एक)\b/g, '1')
-        .replace(/\b(two|do|दो)\b/g, '2')
-        .replace(/\b(three|teen|तीन)\b/g, '3')
-        .replace(/\b(four|char|chaar|चार)\b/g, '4')
-        .replace(/\b(five|paanch|panch|पांच|पाँच)\b/g, '5')
-        .replace(/\b(six|chhe|छह|छे)\b/g, '6')
-        .replace(/\b(ten|das|दस)\b/g, '10')
-        .replace(/(cutting\s*(try|chai|chay|chae)|कटिंग\s*चाय|कटिंग)/g, 'cutting chai')
-        .replace(/(अदरक\s*चाय|अदरक)/g, 'adrak')
-        .replace(/(इलायची\s*चाय|इलायची)/g, 'elaichi')
-        .replace(/(बन\s*मस्का|मस्का)/g, 'bun maska')
-        .replace(/(समोसा|समोसे)/g, 'samosa')
-        .replace(/(मैगी|मेगी)/g, 'maggi')
-        .replace(/\badvanced\b/g, 'advance')
-        .replace(/\bsamosas\b/g, 'samosa')
-        .replace(/\bmaggi[e]?\b/g, 'maggi')
-        .replace(/(dediya|de\s*diya|de\s*diye|jama\s*karo|jama\s*kiya|paid|दे\s*दिए|दे\s*दिया|जमा)/g, 'jama')
-        .replace(/\s+/g, ' ')
-        .trim();
+        .replace(/[₹]/g, ' ')
+        .replace(wordRe(['rs', 'rs.', 'rupee', 'rupees', 'rupaye', 'rupaya', 'रुपये', 'रुपए', 'रुपया']), ' ');
+    
+      for (const [canon, variants] of names) {
+        out = out.replace(wordRe(variants), ` ${canon} `);
+      }
+      for (const [canon, variants] of nums) {
+        out = out.replace(wordRe(variants), ` ${canon} `);
+      }
+      for (const [canon, variants] of phrases) {
+        out = out.replace(wordRe(variants), ` ${canon} `);
+      }
+    
+      return out.replace(/\s+/g, ' ').trim();
     }
     
     function scoreTranscript(raw) {
@@ -900,8 +996,8 @@
             <button type="button" class="b mic" data-a="mic">🎙️ Bol Kar Likhein (Voice Khata)</button>
             <input id="vt" value="${E(vt)}" placeholder="Jaise: Rahul ke 2 cutting chai 1 advance likh do">
             <select id="vlang" style="width:auto;display:inline-block;margin-right:6px">
-              <option value="en-IN">English (en-IN)</option>
-              <option value="hi-IN">Hindi (hi-IN)</option>
+              <option value="hi-IN" selected>Hindi</option>
+              <option value="en-IN">English</option>
             </select>
             <button type="button" class="b g" data-a="vp">Bhaiya Likh Lena</button>
             <br>
@@ -1216,7 +1312,7 @@
           }
           rec = new R();
           const langSel = $('#vlang');
-          rec.lang = (langSel && langSel.value) || 'en-IN';
+          rec.lang = (langSel && langSel.value) || 'hi-IN';
           rec.continuous = false;
           rec.interimResults = true;
           rec.maxAlternatives = 5;
