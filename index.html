@@ -728,19 +728,24 @@
       return String(s || '')
         .toLowerCase()
         .replace(/[०-९]/g, d => devNums[d])
-        .replace(/₹|rs\.?|rupees?|rupaye/g, ' ')
+        .replace(/₹|rs\.?|rupees?|rupaye|रुपये|रुपए/g, ' ')
         .replace(/\b(one|ek|एक)\b/g, '1')
         .replace(/\b(two|do|दो)\b/g, '2')
         .replace(/\b(three|teen|तीन)\b/g, '3')
         .replace(/\b(four|char|chaar|चार)\b/g, '4')
         .replace(/\b(five|paanch|panch|पांच|पाँच)\b/g, '5')
-        .replace(/\b(six|chhe|छह)\b/g, '6')
+        .replace(/\b(six|chhe|छह|छे)\b/g, '6')
         .replace(/\b(ten|das|दस)\b/g, '10')
-        .replace(/cutting\s*(try|chai|chay|chae)/g, 'cutting chai')
+        .replace(/(cutting\s*(try|chai|chay|chae)|कटिंग\s*चाय|कटिंग)/g, 'cutting chai')
+        .replace(/(अदरक\s*चाय|अदरक)/g, 'adrak')
+        .replace(/(इलायची\s*चाय|इलायची)/g, 'elaichi')
+        .replace(/(बन\s*मस्का|मस्का)/g, 'bun maska')
+        .replace(/(समोसा|समोसे)/g, 'samosa')
+        .replace(/(मैगी|मेगी)/g, 'maggi')
         .replace(/\badvanced\b/g, 'advance')
         .replace(/\bsamosas\b/g, 'samosa')
         .replace(/\bmaggi[e]?\b/g, 'maggi')
-        .replace(/\b(dediya|de\s*diya|de\s*diye|jama\s*karo|jama\s*kiya|paid)\b/g, 'jama')
+        .replace(/(dediya|de\s*diya|de\s*diye|jama\s*karo|jama\s*kiya|paid|दे\s*दिए|दे\s*दिया|जमा)/g, 'jama')
         .replace(/\s+/g, ' ')
         .trim();
     }
@@ -755,15 +760,15 @@
       });
       return score;
     }
-    
+
     function parse(raw) {
       const t = normSpeech(raw);
       const c = S.cust.find(c => t.includes(c.n.split(' ')[0].toLowerCase()));
-      if (!c) return toast(`😕 Naam nahi mila ("${raw}") — Rahul, Amit ya Sneha bolo`);
+      if (!c) return toast(`😕 Naam nahi mila ("${raw}") — customer ka naam bolo`);
     
       if (/\bjama\b/.test(t)) {
         const n = t.match(/(\d+)/);
-        if (!n) return toast('Kitne rupaye? Amount bolo (jaise: "Amit ne 50 jama kiye")');
+        if (!n) return toast(`Kitne rupaye? ("${raw}") — amount bolo`);
         const a = +n[1];
         c.l.push({ d: 'Jama (cash)', a: -a, t: td() });
         S.earn += a;
@@ -787,6 +792,7 @@
       c.l.push({ d: ids.map(i => f[i] + ' ' + mi(i).s).join(', '), a, t: td() });
       toast(`📒 ${c.n}: ₹${a} likh diya. Kul baaki: ₹${pend(c)}`);
     }
+    
     // Top sticky navigation bar and live tapri pulse strip
     function bar() {
       const r = S.role;
@@ -893,6 +899,10 @@
           <div class="pg">
             <button type="button" class="b mic" data-a="mic">🎙️ Bol Kar Likhein (Voice Khata)</button>
             <input id="vt" value="${E(vt)}" placeholder="Jaise: Rahul ke 2 cutting chai 1 advance likh do">
+            <select id="vlang" style="width:auto;display:inline-block;margin-right:6px">
+              <option value="en-IN">English (en-IN)</option>
+              <option value="hi-IN">Hindi (hi-IN)</option>
+            </select>
             <button type="button" class="b g" data-a="vp">Bhaiya Likh Lena</button>
             <br>
             <button type="button" class="ch pa" data-a="vc" data-v="Rahul ke 2 cutting chai 1 advance likh do">Rahul ke 2 cutting chai 1 advance likh do</button>
@@ -1205,7 +1215,8 @@
             return toast('⏹️ Mic band kar diya');
           }
           rec = new R();
-          rec.lang = 'en-IN';
+          const langSel = $('#vlang');
+          rec.lang = (langSel && langSel.value) || 'en-IN';
           rec.continuous = false;
           rec.interimResults = true;
           rec.maxAlternatives = 5;
